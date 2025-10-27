@@ -1,0 +1,141 @@
+/* Base Elements */
+body {
+  background-color: #f4fafd;
+  font-family: "Segoe UI", sans-serif;
+  color: #333;
+}
+
+h2,
+h5 {
+  color: #2e4756;
+}
+
+label.form-label,
+select.form-select,
+input.form-control,
+textarea.form-control {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+/* Card Styling */
+.card {
+  background-color: #ffffff;
+  border: 1px solid #bcdde6;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Buttons */
+.btn-outline-primary {
+  border-color: #8eb7c5;
+  color: #8eb7c5;
+}
+
+.btn-outline-primary:hover {
+  background-color: #8eb7c5;
+  color: #fff;
+}
+
+.btn-outline-success {
+  border-color: #7ecba7;
+  color: #4f9d78;
+}
+
+.btn-outline-success:hover {
+  background-color: #4f9d78;
+  color: white;
+}
+
+.btn-success {
+  background-color: #4f9d78;
+  border-color: #4f9d78;
+}
+
+.btn-success:hover {
+  background-color: #3d7f63;
+}
+
+.btn-secondary {
+  background-color: #b0bec5;
+  border-color: #b0bec5;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #90a4ae;
+}
+
+/* Tag Styling */
+.student-tag,
+.file-tag {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border: 1px solid #8eb7c5;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  max-width: 350px;
+  background-color: #eaf4f7;
+  font-size: 1rem;
+  color: #2e4756;
+}
+
+.remove-tag {
+  cursor: pointer;
+  color: #e74c3c;
+  font-weight: bold;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding-left: 12px;
+  user-select: none;
+}
+
+/* Dropdown */
+#studentDropdown {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #bcdde6;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  width: 60%;
+  max-width: 500px;
+  background: #ffffff;
+  position: relative;
+  z-index: 10;
+}
+
+#studentDropdown a.student-option {
+  display: block;
+  padding: 8px 12px;
+  cursor: pointer;
+  text-decoration: none;
+  color: #2e4756;
+}
+
+#studentDropdown a.student-option:hover {
+  background-color: #8eb7c5;
+  color: white;
+}
+
+/* Containers */
+#studentsContainer,
+#existingFilesContainer,
+#newFilesContainer {
+  margin-top: 8px;
+}
+
+/* Alerts */
+.alert-warning {
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+  color: #856404;
+}
+
+/* Utility */
+.text-center button,
+.text-center a {
+  margin: 10px;
+}

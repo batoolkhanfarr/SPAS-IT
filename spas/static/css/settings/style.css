@@ -1,0 +1,15 @@
+body {
+  background-color: #f8f9fa;
+  font-family: "Cairo", sans-serif;
+}
+.card {
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+}
+small.text-success::before {
+  content: "✓ ";
+}
+small.text-danger::before {
+  content: "✘ ";
+}

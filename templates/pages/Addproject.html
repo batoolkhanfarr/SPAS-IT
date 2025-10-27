@@ -1,0 +1,626 @@
+{% extends "pages/header.html" %}
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Source+Serif+Pro:wght@400;700&display=swap"
+  rel="stylesheet"
+/>
+{% load static %} {% block title %}SPAS | Supervisor Portal{% endblock %}
+{%block extra_css %}
+<link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}" />
+<link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}" />
+<link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}" />
+<link rel="stylesheet" href="{% static 'css/jquery.fancybox.min.css' %}" />
+<link rel="stylesheet" href="{% static 'fonts/icomoon/style.css' %}" />
+<link rel="stylesheet" href="{% static 'fonts/flaticon/font/flaticon.css' %}" />
+<link rel="stylesheet" href="{% static 'css/daterangepicker.css' %}" />
+<link rel="stylesheet" href="{% static 'css/aos.css' %}" />
+<link rel="stylesheet" href="{% static 'css/stylee.css' %}" />
+<link href="{% static 'css/main.css' %}" rel="stylesheet" />
+
+{% endblock %}
+<!-- <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"> -->
+<!-- Favicons -->
+<link href="{% static 'imag/favicon.png' %}" rel="icon" />
+<link href="{% static 'image/apple-touch-icon.png' %}" rel="apple-touch-icon" />
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect" />
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- Vendor CSS Files -->
+
+<!-- Main CSS File -->
+
+{% block content %}
+
+<div class="site-mobile-menu site-navbar-target">
+  <div class="site-mobile-menu-header">
+    <div class="site-mobile-menu-close">
+      <span class="icofont-close js-menu-toggle"></span>
+    </div>
+  </div>
+  <div class="site-mobile-menu-body"></div>
+</div>
+
+<div class="hero">
+  <div class="container-fluid">
+    <div class="row align-items-center">
+      <div class="col-lg-12">
+        <div class="intro-wrap">
+          <h1 class="mb-5" style="color: #003366">
+            <span class="d-block">Supervisor Portal: </span>
+            <span class="typed-words"></span>
+          </h1>
+
+          <div class="container mt-12">
+            <div class="row">
+              <!-- الفورم -->
+              <div class="col-md-7">
+                <form
+                  class="form"
+                  id="projectForm"
+                  enctype="multipart/form-data"
+                >
+                  <div id="filesContainer">
+                    <div class="form-group file-entry">
+                      <label for="projectFile"
+                        >Upload Senior Project Files:</label
+                      >
+                      <input
+                        type="file"
+                        name="projectFiles[]"
+                        class="form-control project-file"
+                        accept=".pdf,.doc,.docx,.txt,.zip,.rar,
+            .py,.java,.cpp,.cs,.html,.css,.js,.php,
+            .ppt,.pptx,
+            .jpg,.jpeg,.png,.gif,.svg,
+            .mp4,.mov,.avi,
+            .psd,.ai,.xd,
+            .mp3,.wav"
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    class="btn btn-secondary mb-2"
+                    id="addFileBtn"
+                  >
+                    Add Another File
+                  </button>
+                  <br />
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="showPopup()"
+                  >
+                    Continue
+                  </button>
+                </form>
+
+                <!-- المودال -->
+                <div
+                  class="modal fade"
+                  id="projectModal"
+                  tabindex="-1"
+                  role="dialog"
+                  aria-labelledby="projectModalLabel"
+                  aria-hidden="true"
+                >
+                  <div class="modal-dialog modal-lg" role="document">
+                    <div class="modal-content">
+                      <form id="popupForm" method="post">
+                        {% csrf_token %}
+                        <div class="modal-header">
+                          <h5 class="modal-title">Enter Project Details</h5>
+                          <button
+                            type="button"
+                            class="close"
+                            data-dismiss="modal"
+                            aria-label="Close"
+                          >
+                            <span>&times;</span>
+                          </button>
+                        </div>
+
+                        <div class="modal-body">
+                          <div class="form-group">
+                            <label for="projectTitle">Project Title</label>
+                            <input
+                              type="text"
+                              name="projectTitle"
+                              class="form-control"
+                              required
+                            />
+                          </div>
+
+                          <div id="studentsContainer">
+                            <div class="form-row student-entry mb-3">
+                              <div class="form-group col-md-11">
+                                <label>Student Name</label>
+                                <select
+                                  name="studentIDs[]"
+                                  class="form-control"
+                                >
+                                  <option value="">Select a student</option>
+                                  {% for student in students %}
+                                  <option value="{{ student.user_id }}">
+                                    {{ student.full_name }}
+                                  </option>
+                                  {% endfor %}
+                                </select>
+                              </div>
+                              <div
+                                class="form-group col-md-1 d-flex align-items-end"
+                              >
+                                <button
+                                  type="button"
+                                  class="btn btn-danger btn-remove-student"
+                                  style="display: none"
+                                >
+                                  &times;
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            id="addStudentBtn"
+                            class="btn btn-secondary mb-3"
+                          >
+                            Add Student
+                          </button>
+
+                          <div class="form-row">
+                            <div class="form-group col-md-6">
+                              <label for="techUsed">Project Type</label>
+                              <select
+                                class="form-control"
+                                name="techUsed"
+                                required
+                              >
+                                <option value="">Select Project Type</option>
+                                <option value="web">Web Development</option>
+                                <option value="mobile">
+                                  Mobile Applications
+                                </option>
+                                <option value="ai">
+                                  Artificial Intelligence
+                                </option>
+                                <option value="cybersecurity">
+                                  Cybersecurity
+                                </option>
+                                <option value="datascience">
+                                  Data Science
+                                </option>
+                                <option value="game">Game Development</option>
+                                <option value="other">Other</option>
+                              </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                              <label for="semester">Semester</label>
+                              <select
+                                class="form-control"
+                                name="semester_id"
+                                required
+                              >
+                                <option value="">Select Semester</option>
+                                {% for semester in semesters %}
+                                <option value="{{ semester.id }}">
+                                  {{ semester }}
+                                </option>
+                                {% endfor %}
+                              </select>
+                            </div>
+                          </div>
+
+                          <div class="form-group">
+                            <label for="mark">Grade</label>
+                            <select class="form-control" name="grade" required>
+                              <option value="">Select Grade</option>
+                              <option>A</option>
+                              <option>A-</option>
+                              <option>B+</option>
+                              <option>B</option>
+                              <option>B-</option>
+                              <option>C+</option>
+                              <option>C</option>
+                              <option>C-</option>
+                              <option>D+</option>
+                              <option>D</option>
+                              <option>F</option>
+                            </select>
+                          </div>
+
+                          <div class="form-group">
+                            <label for="department">Department</label>
+                            <input
+                              type="text"
+                              class="form-control"
+                              value="{{ supervisor.department.dep_name }}"
+                              disabled
+                            />
+                          </div>
+
+                          <input
+                            type="hidden"
+                            name="supervisor_id"
+                            value="{{ supervisor.id }}"
+                          />
+
+                          <div class="form-group">
+                            <label for="abstract">Abstract</label>
+                            <textarea
+                              class="form-control"
+                              name="abstract"
+                              rows="4"
+                              required
+                            ></textarea>
+                          </div>
+                        </div>
+
+                        <div class="modal-footer">
+                          <button
+                            type="button"
+                            class="btn btn-success"
+                            id="finalSubmitBtn"
+                          >
+                            Submit Project
+                          </button>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- الصور -->
+              <div class="col-md-4">
+                <div class="slides">
+                  <img
+                    src="{% static 'image/hero-slider-1.png' %}"
+                    alt="Image 1"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-2.png' %}"
+                    alt="Image 2"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-3.png' %}"
+                    alt="Image 3"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-4.png' %}"
+                    alt="Image 4"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-5.png' %}"
+                    alt="Image 5"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-6.png' %}"
+                    alt="Image 6"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-7.png' %}"
+                    alt="Image 7"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-8.png' %}"
+                    alt="Image 8"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-9.png' %}"
+                    alt="Image 9"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-10.png' %}"
+                    alt="Image 10"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-11.png' %}"
+                    alt="Image 11"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-12.png' %}"
+                    alt="Image 12"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-13.png' %}"
+                    alt="Image 13"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-14.png' %}"
+                    alt="Image 14"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-15.png' %}"
+                    alt="Image 15"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-16.png' %}"
+                    alt="Image 16"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-17.png' %}"
+                    alt="Image 17"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-18.png' %}"
+                    alt="Image 18"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-19.png' %}"
+                    alt="Image 19"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-20.png' %}"
+                    alt="Image 20"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-21.png' %}"
+                    alt="Image 21"
+                    class="img-fluid mb-2"
+                  />
+                  <img
+                    src="{% static 'image/hero-slider-22.png' %}"
+                    alt="Image 22"
+                    class="img-fluid mb-2"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="site-footer">
+            <div class="inner first">
+              <div class="container">
+                <div class="row">
+                  <div class="col-md-6 col-lg-4"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="inner dark">
+              <div class="container">
+                <div class="row text-center">
+                  <div class="col-md-8 mb-3 mb-md-0 mx-auto">
+                    <p>
+                      Copyright &copy;
+                      <script>
+                        document.write(new Date().getFullYear());
+                      </script>
+                      . All Rights Reserved. &mdash;
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="overlayer"></div>
+          <div class="loader">
+            <div class="spinner-border" role="status">
+              <span class="sr-only">Loading...</span>
+            </div>
+          </div>
+<script>
+  // Show modal popup
+  function showPopup() {
+    $("#overlayer").hide();
+    $("#projectModal").modal("show");
+  }
+</script>
+
+<script>
+  // Add Student
+  document.getElementById("addStudentBtn").addEventListener("click", function () {
+    let container = document.getElementById("studentsContainer");
+
+    let firstSelect = container.querySelector('select[name="studentIDs[]"]');
+    if (!firstSelect.value) {
+      alert("Please select a student in the first field before adding another.");
+      return;
+    }
+
+    let selectedStudents = Array.from(
+      container.querySelectorAll('select[name="studentIDs[]"]')
+    )
+      .map((select) => select.value)
+      .filter((val) => val);
+
+    let allOptions = Array.from(firstSelect.options);
+    let studentOptions = '<option value="">Select a student</option>';
+    allOptions.forEach((option) => {
+      if (option.value && !selectedStudents.includes(option.value)) {
+        studentOptions += `<option value="${option.value}">${option.text}</option>`;
+      }
+    });
+
+    if (studentOptions === '<option value="">Select a student</option>') {
+      alert("No more students to select.");
+      return;
+    }
+
+    let div = document.createElement("div");
+    div.className = "form-row student-entry mb-3";
+    div.innerHTML = `
+      <div class="form-group col-md-11">
+        <select name="studentIDs[]" class="form-control" required>
+          ${studentOptions}
+        </select>
+      </div>
+      <div class="form-group col-md-1 d-flex align-items-end">
+        <button type="button" class="btn btn-danger btn-remove-student">&times;</button>
+      </div>
+    `;
+    container.appendChild(div);
+
+    let allEntries = container.querySelectorAll(".student-entry");
+    allEntries.forEach((entry, index) => {
+      let btn = entry.querySelector(".btn-remove-student");
+      btn.style.display = index === 0 ? "none" : "block";
+    });
+  });
+
+  // Remove student
+  document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("btn-remove-student")) {
+      e.target.closest(".student-entry").remove();
+    }
+  });
+</script>
+
+<script>
+  // Add file only if the last input has a file selected
+  document.getElementById("addFileBtn").addEventListener("click", function () {
+    let container = document.getElementById("filesContainer");
+    let fileInputs = container.querySelectorAll(".project-file");
+
+    let lastInput = fileInputs[fileInputs.length - 1];
+    if (!lastInput || !lastInput.files.length) {
+      alert("Please select a file before adding a new one.");
+      return;
+    }
+
+    let div = document.createElement("div");
+    div.className = "form-group file-entry d-flex align-items-center gap-2";
+    div.innerHTML = `
+      <input type="file" name="projectFiles[]" class="form-control project-file"
+        accept=".pdf,.doc,.docx,.txt,.zip,.rar,
+                .py,.java,.cpp,.cs,.html,.css,.js,.php,
+                .ppt,.pptx,
+                .jpg,.jpeg,.png,.gif,.svg,
+                .mp4,.mov,.avi,
+                .psd,.ai,.xd,
+                .mp3,.wav"
+        required />
+      <button type="button" class="btn btn-danger btn-remove-file">&times;</button>
+    `;
+    container.appendChild(div);
+  });
+
+  // Remove file
+  document.addEventListener("click", function (e) {
+    if (e.target.classList.contains("btn-remove-file")) {
+      e.target.closest(".file-entry").remove();
+    }
+  });
+
+  // Prevent duplicate file names
+  document.addEventListener("change", function (e) {
+    if (e.target.classList.contains("project-file")) {
+      let selectedFile = e.target.files[0]?.name;
+      let allFiles = Array.from(
+        document.querySelectorAll(".project-file")
+      ).map((input) => input.files[0]?.name);
+      let count = allFiles.filter((name) => name === selectedFile).length;
+      if (count > 1) {
+        alert("This file has already been selected.");
+        e.target.value = "";
+      }
+    }
+  });
+</script>
+
+<script>
+  let selectedFiles = [];
+
+  function showPopup() {
+    const fileInputs = document.querySelectorAll(".project-file");
+    selectedFiles = [];
+
+    fileInputs.forEach((input) => {
+      for (let file of input.files) {
+        selectedFiles.push(file);
+      }
+    });
+
+    if (selectedFiles.length === 0) {
+      alert("Please upload at least one file before proceeding.");
+      return;
+    }
+
+    $("#projectModal").modal("show");
+  }
+
+  // Final form submit
+  document.getElementById("finalSubmitBtn").addEventListener("click", function () {
+    const popupForm = document.getElementById("popupForm");
+    const formData = new FormData(popupForm);
+
+    selectedFiles.forEach((file) => {
+      formData.append("projectFiles[]", file);
+    });
+
+    fetch("{% url 'add_project' %}", {
+      method: "POST",
+      body: formData,
+      headers: {
+        "X-CSRFToken": "{{ csrf_token }}",
+      },
+    })
+      .then((response) => {
+        if (response.ok) {
+          alert("Project submitted successfully!");
+          location.reload();
+        } else {
+          alert("Submission failed. Please check your input.");
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        alert("An unexpected error occurred.");
+      });
+  });
+</script>
+
+
+          {% endblock %} {% block extra_js %}
+          <script src="{% static 'js/jquery-3.4.1.min.js' %}"></script>
+          <script src="{% static 'js/popper.min.js' %}"></script>
+          <script src="{% static 'js/bootstrap.min.js' %}"></script>
+          <script src="{% static 'js/owl.carousel.min.js' %}"></script>
+          <script src="{% static 'js/jquery.animateNumber.min.js' %}"></script>
+          <script src="{% static 'js/jquery.waypoints.min.js' %}"></script>
+          <script src="{% static 'js/jquery.fancybox.min.js' %}"></script>
+          <script src="{% static 'js/aos.js' %}"></script>
+          <script src="{% static 'js/moment.min.js' %}"></script>
+          <script src="{% static 'js/daterangepicker.js' %}"></script>
+          <script src="{% static 'js/typed.js' %}"></script>
+          <script src="{% static 'js/custom.js' %}"></script>
+          <script src="{% static 'js/supervisor-typed.js' %}"></script>
+
+          <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+          <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+          {% endblock %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

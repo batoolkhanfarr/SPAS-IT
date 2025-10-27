@@ -1,0 +1,292 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}SPAS-IT{% endblock %}</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="author" content="TemplatesJungle" />
+    <meta name="keywords" content="magazine, blog, lifestyle" />
+    <meta name="description" content="HTML Template for Magazine and LifeStyle Bloggers" />
+
+{% if  exclude_style %}
+    <link rel="stylesheet" href="{% static 'css/mainn.css' %}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" />
+
+<link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet" />
+<link href="{% static 'vendor/aos/aos.css' %}" rel="stylesheet" />
+<link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet" />
+<link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet" />
+
+<!-- Main CSS File -->
+<link href="{% static 'css/main.css' %}" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+{% endif %}
+    {% block extra_css %}{% endblock %}
+
+    <!-- JS -->
+    <script src="{% static 'js/modernizr.js' %}"></script>
+    <script src="{% static 'js/script.js' %}"></script>
+    <script src="{% static 'js/jquery-1.11.0.min.js' %}"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="{% static 'js/menu.js' %}"></script>
+</head>
+
+<body>
+<!-- Header Start -->
+ <style>
+  
+  .dropdown-menu .dropdown-item {
+  
+  color: black;
+  font-size: 15px;
+  justify-content: center
+}
+
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item:active {
+ 
+  color: blue;
+  background-color: transparent; 
+  justify-content: center
+
+}
+
+  #header {
+    width: 100%;
+  
+    z-index: 999;
+   
+  }
+
+  .header-container {
+    justify-content: center !important; 
+  }
+
+  .navmenu ul {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+    padding-left: 0;
+    margin-bottom: 0;
+    list-style: none;
+  }
+
+  .navmenu .nav-link {
+    text-decoration: none;
+    color: #333;
+    font-size: 13px;
+  }
+
+  .header-search form {
+    display: flex;
+    align-items: center;
+  }
+
+  .btn-getstarted {
+    position: absolute;
+    right: 20px;
+  }
+</style>
+
+<header id="header" class="header d-flex align-items-center fixed-top">
+  <div class="header-container container-fluid container-xl position-relative d-flex align-items-center">
+    
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        {% if user_type == 'student' %}
+          <li class="nav-item"><a href="{% url 'student_dashboard' %}" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="{% url 'view_project' %}" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="{% url 'check_similarity' %}" class="nav-link">Check Similarity</a></li>
+
+        {% elif user_type == 'supervisor' %}
+                 
+          <li class="nav-item"><a href="{% url 'my_project' %}" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="{% url 'view_project' %}" class="nav-link">Projects</a></li>
+          <li class="nav-item"><a href="{% url 'check_similarity' %}" class="nav-link">Check Similarity</a></li>
+          <li class="nav-item"><a href="{% url 'add_project' %}" class="nav-link">Add Project</a></li>
+          
+        {% endif %}
+ 
+  </li>
+        <!-- Search Form -->
+        <li class="nav-item header-search">
+          <form action="{% url 'search' %}" method="GET">
+            <input type="text" name="q" placeholder="Search..." style="padding: 2px 5px; font-size: 14px; border: 1px solid #ccc; border-radius: 3px; height: 26px;" />
+            <button type="submit" style="border: none; background: none; margin-left: 4px; cursor: pointer;">
+              <i class="fas fa-search" style="color: #333; font-size: 14px;"></i>
+            </button>
+          </form>
+        </li>
+         <ul style="display: flex; align-items: center; gap: 0; padding-left: 0; margin: 0; list-style: none;">
+
+        {% if user_type == 'supervisor' %}
+          <li class="nav-item dropdown" style="margin: 0 ; padding : 0">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="notificationDropdown"
+              data-toggle="dropdown"
+            >
+              <i class="bi bi-bell mx-0"  style="font-size: 20px;"></i>
+
+              {% if notifications.count > 0 %}
+              <span >{{ notifications.count }}</span>
+              {% endif %}
+            </a>
+            <div
+              class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list"
+              aria-labelledby="notificationDropdown"
+                style="max-height: 300px; overflow-y: auto;"
+              
+            >
+              <p class="mb-0 font-weight-normal float-left dropdown-header">
+                Notifications
+              </p>
+              {% if notifications %}
+                {% for note in notifications %}
+                  <a href="#" class="dropdown-item preview-item" style="display: flex; justify-content: flex-start; align-items: flex-start; text-align: left;
+                  padding:5px">
+
+                    <div class="preview-thumbnail">
+                      <div class="preview-icon">
+                        <i class="fa-solid fa-exclamation" style="color: #d60000; font-size: 20px ; padding-right:10px"></i>
+                      </div>
+                    </div>
+                    <div class="preview-item-content">
+                      <h6 class="preview-subject small">{{ note.message }}</h6>
+                      <p class="text-muted small">{{ note.created_at|timesince }} ago</p>
+                    </div>
+                  </a>
+                {% endfor %}
+              {% else %}
+                <div class="dropdown-item preview-item">
+                  <div class="preview-item-content">
+                    <h6 class="preview-subject">No new notifications</h6>
+                  </div>
+                </div>
+              {% endif %}
+            </div>
+          </li>
+          {% endif %}
+
+        <li class="nav-item nav-profile dropdown" style="margin: 0 ">
+          <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" id="profileDropdown" >
+            <i class="fas fa-user-circle" style="font-size: 20px;" ></i>
+          </a>
+          <div class="dropdown-menu dropdown-menu-right navbar-dropdown" aria-labelledby="profileDropdown">
+            <a class="dropdown-item" href="{% url 'account_settings' %}">
+              <i class="ti-settings text-primary" ></i> Settings
+            </a>
+            <a class="dropdown-item" href="{% url 'logout' %}">
+              <i class="ti-power-off text-primary" ></i> Logout
+            </a>
+          </div>
+        </li>
+      </ul>
+      </ul>
+    </nav>
+
+    <!-- Login/Logout Button -->
+   
+
+  </div>
+</header>
+
+
+<!-- Header End -->
+
+
+
+  <!-- Page Content Block -->
+  <main>
+    {% block content %}
+    <!-- Page-specific content goes here -->
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-menu">
+          <h5>About SPAS-IT</h5>
+          <p>
+            SPAS-IT is an intelligent web-based archive for senior graduation projects,
+            aiming to preserve academic excellence, prevent duplication, and enhance accessibility.
+          </p>
+        </div>
+
+        <div class="footer-menu">
+          <h5>Quick Links</h5>
+          <ul>
+  
+
+  {% if user_type == 'supervisor' %}
+    <li><a href="{% url 'view_project' %}">Projects</a></li>
+    <li><a href="{% url 'check_similarity' %}">Check Similarity</a></li>
+    <li><a href="{% url 'my_project' %}">Dashboard</a></li>
+    <li><a href="{% url 'add_project' %}">Add project</a></li>
+  {% elif user_type == 'student' %}
+    <li><a href="{% url 'view_project' %}">Projects</a></li>
+    <li><a href="{% url 'check_similarity' %}">Check Similarity</a></li>
+    <li><a href="{% url 'student_dashboard' %}">Dashboard</a></li>
+  
+  {% endif %}
+</ul>
+
+        </div>
+
+        <div class="footer-menu">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">AI Search Guide</a></li>
+            <li><a href="#">Submission Policy</a></li>
+            <li><a href="#">User Manual</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-menu">
+          <h5>Contact</h5>
+          <ul class="address">
+            <li><a href="mailto:info@spas-it.edu">info@spas-it.edu</a></li>
+            <li>Arab American University, Jenin, Palestine</li>
+            <li>+970 4 251 1113</li>
+          </ul>
+          <div class="social-links">
+            <ul>
+              <li><a href="#"><i class="icon icon-facebook"></i></a></li>
+              <li><a href="#"><i class="icon icon-linkedin"></i></a></li>
+              <li><a href="#"><i class="icon icon-envelope"></i></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="col-md-6">
+          <p>&copy; 2025 SPAS-IT. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-start text-md-end">
+          <p>Developed by Donya, Batool & Shaymaa | AI Graduation Project</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+{% block extra_js %}{% endblock %}
+
+</body>
+</html>

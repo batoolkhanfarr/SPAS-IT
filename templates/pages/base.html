@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+ {% include 'pages/head.html' %}
+  <title>{% block title %}Navbar & Sidebar{% endblock %}</title>
+{% block extra_css %}{% endblock %}
+  <!-- باقي الصفحة -->
+  <div class="container-fluid page-body-wrapper">
+    <!-- Sidebar -->
+    <nav class="sidebar sidebar-offcanvas" id="sidebar">
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'supervisor_dashboard' %}">
+            <i class="icon-grid menu-icon"></i>
+            <span class="menu-title">Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'view_project' %}">
+            <i class="icon-grid menu-icon"></i>
+            <span class="menu-title">Projects View</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'add_project' %}">
+            <i class="icon-grid menu-icon"></i>
+            <span class="menu-title">Add Project</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'my_project' %}">
+            <i class="icon-grid menu-icon"></i>
+            <span class="menu-title"> my Projects</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{% url 'check_similarity' %}">
+            <i class="icon-grid menu-icon"></i>
+            <span class="menu-title"> Check Similarity</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <!-- End Sidebar -->
+
+    <!-- Dynamic Page Content -->
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Required JS -->
+  <script src="{% static 'vendors1/js/vendor.bundle.base.js' %}"></script>
+  <script src="{% static 'js/off-canvas.js' %}"></script>
+  <script src="{% static 'js/hoverable-collapse.js' %}"></script>
+  <script src="{% static 'js/template.js' %}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

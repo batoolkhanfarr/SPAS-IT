@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SPAS | {{ project.project_title }}</title>
+  <link href="{% static 'style.css' %}" rel="stylesheet" />
+  <link href="{% static 'css/responsive/responsive.css' %}" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="fplus-load"></div>
+    <img src="{% static 'img/core-img/h-logo.png' %}" alt="logo" />
+  </div>
+
+  <!-- Hero Area -->
+  <div class="fplus-hero-area" style="background-image: url({% static 'img/hero-3.jpg' %});"></div>
+
+  <!-- Project Info -->
+  <div class="fplus-single-portfolio-area bg-gray section-padding-100">
+    <div class="container">
+      <!-- Share -->
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <div class="fplus-portfolio-share">
+            <a href="#">Share</a>
+            <a href="#"><i class="fa fa-facebook"></i></a>
+            <a href="#"><i class="fa fa-twitter"></i></a>
+            <a href="#"><i class="fa fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Content -->
+    <div class="fplus-portfolio-content-area">
+      <div class="single-portfolio-text">
+        <p>{{ project.department.dep_name }}</p>
+        <h2>{{ project.project_title }}</h2>
+
+        <div class="project-meta-data d-sm-flex">
+          <div class="project-client">
+            <p>Semester</p>
+            <p>{{ project.semester }}</p>
+          </div>
+
+          <div class="project-year">
+            <p>Students</p>
+            <p>
+              {% for student in students %}
+                {{ student.full_name }}{% if not forloop.last %}, {% endif %}
+              {% empty %}
+                No students assigned to this project.
+              {% endfor %}
+            </p>
+          </div>
+
+          <div class="project-website">
+            <p>Supervisor</p>
+            <p>{{ project.supervisor }}</p>
+          </div>
+
+          <div class="project-grade">
+            <p>Grade</p>
+            <p>{{ project.grade }}</p>
+          </div>
+
+          <div class="project-tech">
+            <p>Technology Used</p>
+            <p>{{ project.get_tech_used_type_display }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> <!-- End of fplus-single-portfolio-area -->
+
+  <!-- Abstract & Files -->
+  <section class="fplus-about-us-area bg-gray">
+    <div class="container">
+      <div class="about-us-content">
+        <div class="row no-gutters align-items-center">
+          <div class="col-12 col-md-6">
+            <div class="about-us-text">
+              <h4>Project Document</h4>
+              <p>{{ project.abstract }}</p>
+
+              {% if user_type == 'supervisor' %}
+                {% if project.files.all %}
+                  {% for file in project.files.all %}
+                    <a href="{{ file.file.url }}" class="btn btn-primary mt-3" download>
+                      Download {{ file.file.name|cut:"project_files/" }}
+                    </a>
+                  {% endfor %}
+                {% else %}
+                  <br><br>
+                  <p style="color: red;">No file uploaded for this project.</p>
+                {% endif %}
+              {% endif %}
+            </div>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="about-us-thumb">
+              <img src="{% static 'img/about-2.jpg' %}" alt="Project Image" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional Image Section -->
+  <div class="fplus-project-single-thumb bg-gray section-padding-100">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <img src="{% static 'img/hero-2.jpg' %}" alt="" />
+     <div class="mb-7">
+  <a href="javascript:history.back()" style="color: #8db7c4; font-size: 24px;">
+    <i class="fa fa-arrow-left"> Back</i>
+  </a>
+</div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+
+  <!-- JS Scripts -->
+  <script src="{% static 'js/jquery/jquery-2.2.4.min.js' %}"></script>
+  <script src="{% static 'js/others/plugins.js' %}"></script>
+  <script src="{% static 'js/active.js' %}"></script>
+</body>
+</html>

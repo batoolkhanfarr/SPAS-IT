@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <title>Login Page</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="login">
+        <div class="login__content">
+          <img class="login__img" src="{% static 'image/bg3d.webp' %}" alt="Login image" />
+
+          <form class="login__form" method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div>
+              <h1 class="login__title"><span>Welcome</span> Back</h1>
+              <p class="login__description">Welcome! Please login to continue.</p>
+            </div>
+
+            <div class="login__inputs">
+              <div>
+                <label for="username" class="login__label">Username</label>
+                <input class="login__input" type="text" name="username" id="username" placeholder="Enter your username" required />
+              </div>
+
+              <div>
+                <label for="password" class="login__label">Password</label>
+                <div class="login__box">
+                  <input class="login__input" type="password" name="password" id="password" placeholder="Enter your password" required />
+                  <i class="ri-eye-off-line login__eye" id="input-icon"></i>
+                </div>
+              </div>
+            </div>
+
+            {% if messages %}
+              <div class="login__error">
+                {% for message in messages %}
+                  <p style="color: red; margin-top: 10px;">{{ message }}</p>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="login__buttons">
+              <button class="login__button" type="submit">Log In</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="{% static 'js/main.js' %}"></script>
+  </body>
+</html>

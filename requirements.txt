@@ -1,0 +1,9 @@
+cohere==5.15.0
+Django==5.1
+django_admin_notification==0.2
+langchain_community==0.3.25
+langchain_huggingface==0.3.0
+nltk==3.9.1
+pinecone==7.0.2
+pinecone_text==0.10.0
+python-dotenv==1.1.0

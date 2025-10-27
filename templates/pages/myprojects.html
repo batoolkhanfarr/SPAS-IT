@@ -1,0 +1,241 @@
+{% extends "pages/header.html" %}
+{% load static %}
+
+{% block extra_css %}
+  <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}" />
+  <link rel="stylesheet" href="{% static 'assets/css/style.css' %}" />
+  <!-- Bootstrap core CSS -->
+    <link rel="stylesheet" href="{% static 'vendor/bootstrapp/css/bootstrap.min.css' %}" />
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}" />
+    <link rel="stylesheet" href="{% static 'assets/css/stylemyproject.css' %}" />
+    <!-- Vendor CSS Files -->
+<link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet" />
+<link href="{% static 'vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet" />
+<link href="{% static 'vendor/aos/aos.css' %}" rel="stylesheet" />
+<link href="{% static 'vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet" />
+<link href="{% static 'vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet" />
+
+<!-- Main CSS File -->
+<link href="{% static 'css/main.css' %}" rel="stylesheet" />
+
+{% endblock %}
+
+{% block content %}
+<div class="featured section">
+  <div class="container">
+    <div class="row">
+      <!-- Supervisor Image -->
+      <div class="col-lg-4">
+        <div class="left-image">
+          {% if supervisor.image %}
+            <img src="{{ supervisor.image }}" alt="Supervisor Image" class="img-fluid" />
+          {% else %}
+            <img src="{% static 'image/4.png' %}" alt="Default Image" class="img-fluid" />
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Supervisor Info -->
+      <div class="col-lg-5">
+        <div class="section-heading">
+          <h6>| Supervisor Info</h6>
+          <h2>{{ supervisor.name }}</h2>
+        </div>
+        <div class="accordion" id="accordionExample">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                      data-bs-target="#collapseOne" aria-expanded="true"
+                      aria-controls="collapseOne">
+                Supervisor Details
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show"
+                 aria-labelledby="headingOne"
+                 data-bs-parent="#accordionExample">
+              <div class="accordion-body">
+                <strong>Department:</strong> {{ supervisor.department }}<br />
+                <strong>Email:</strong> {{ supervisor.email }}<br />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+<div class="col-lg-2">
+  <div class="info-table">
+    <ul class="p-0 m-0">
+      <li class="d-flex align-items-center mb-2"> 
+        <img src="{% static 'assets/images/info-icon-01.png' %}" alt="" />
+        <div class="ms-2">
+          <h5 class="mb-0">{{ total_projects }}</h5>
+          <small>Total Projects</small>
+        </div>
+      </li>
+      <li class="d-flex align-items-center mb-2">
+        <img src="{% static 'assets/images/info-icon-02.png' %}" alt="" />
+        <div class="ms-2">
+          <h5 class="mb-0">{{ pending_projects }}</h5>
+          <small>Pending Approval</small>
+        </div>
+      </li>
+      <li class="d-flex align-items-center mb-2">
+        <img src="{% static 'assets/images/info-icon-03.png' %}" alt="" />
+        <div class="ms-2">
+          <h5 class="mb-0">{{ approved_projects }}</h5>
+          <small>Approved Projects</small>
+        </div>
+      </li>
+      <li class="d-flex align-items-center mb-2">
+        <img src="{% static 'assets/images/info-icon-04.png' %}" alt="" />
+        <div class="ms-2">
+          <h5 class="mb-0">{{ supervised_students }}</h5>
+          <small>Supervised Students</small>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+<!-- Projects Table -->
+<section id="my-projects" class="section">
+  <div class="container">
+    <div class="section-heading text-center">
+      <h2>My <em>Projects</em></h2>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table project-table my-projects text-center">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Project Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for project in projects %}
+          <tr data-department="{{ project.department }}">
+            <td>{{ forloop.counter }}</td>
+            <td>{{ project.project_title }}</td>
+            <td>
+              {% if project.approved == 'approved' %}
+                <span class="status approved">Approved</span>
+              {% elif project.approved == 'pending' %}
+                <span class="status pending">Waiting Approval</span>
+              {% elif project.approved == 'rejected' %}
+                <span class="status rejected">Rejected</span>
+              {% else %}
+                <span class="status unknown">Unknown</span>
+              {% endif %}
+            </td>
+            <td>
+             
+<a href="{% url 'edit_project' project.project_id %}" class="btn-action edit" title="edit">
+                <i class="fa-solid fa-pen"></i>
+              </a>
+
+              <form method="POST" action="{% url 'DeleteProject' project.project_id %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn-action delete" title="Delete" onclick="return confirm('Are you sure?');">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </form>
+              <a href="{% url 'ProjectInfo' project.project_id %}" class="btn-action view" title="More">
+                <i class="fa-solid fa-eye"></i>
+              </a>
+            </td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4">No projects found.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+    <div class="section-heading text-center">
+      <h2>Project <em> Categories</em></h2>
+    </div>
+
+            
+<div class="row">
+  <!-- جدول فيه كل المشاريع بكل الكلية -->
+  <div class="col-md-6">
+    <h5 class="mt-3">All Projects Stats</h5>
+    <div class="table-responsive mb-3 mb-md-0 mt-3">
+      <table class="table table-borderless report-table">
+        {% for tech in all_tech_stats %}
+        <tr>
+          <td class="text-muted">{{ tech.label }}</td>
+          <td class="w-100 px-0">
+            <div class="progress progress-md mx-4">
+              <div
+                class="progress-bar"
+                role="progressbar"
+                style="width: {{ tech.percentage }}%; background-color: {{ tech.color }};"
+                aria-valuenow="{{ tech.percentage }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+          </td>
+          <td>
+            <h5 class="font-weight-bold mb-0">{{ tech.count }}</h5>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-center text-muted">No stats found for college projects.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+
+  <!-- جدول فيه المشاريع الخاصة بالمشرف -->
+  <div class="col-md-6">
+    <h5 class="mt-3">My Projects Stats</h5>
+    <div class="table-responsive mb-3 mb-md-0 mt-3">
+      <table class="table table-borderless report-table">
+        {% for tech in tech_stats %}
+        <tr>
+          <td class="text-muted">{{ tech.label }}</td>
+          <td class="w-100 px-0">
+            <div class="progress progress-md mx-4">
+              <div
+                class="progress-bar"
+                role="progressbar"
+                style="width: {{ tech.percentage }}%; background-color: {{ tech.color }};"
+                aria-valuenow="{{ tech.percentage }}"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              ></div>
+            </div>
+          </td>
+          <td>
+            <h5 class="font-weight-bold mb-0">{{ tech.count }}</h5>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3" class="text-center text-muted">No stats found for your projects.</td></tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'assets/js/jquery-3.6.0.min.js' %}"></script>
+  <script src="{% static 'assets/js/bootstrap.bundle.min.js' %}"></script>
+  <script src="{% static 'assets/js/custom.js' %}"></script>
+{% endblock %}
